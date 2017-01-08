@@ -1,1 +1,1 @@
-# Optimal controls framework documentation
+## Optimal controls framework documentation
