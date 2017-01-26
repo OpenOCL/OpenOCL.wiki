@@ -20,9 +20,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * The setupVariables class method is for defining the system variables.
 * You can create state, control and algebraic variables using the class methods: addState, addAlgState, addControl.
 * They have the following signature with no return values.
-** addState(id,size)
-** addAlgState(id,size)
-** addControl(id,size)
+**test
 * Every variable needs to have a unique id.
 * The size is given as a 2 dimensional matrix e.g. [3,2].
 ### setupEquation
