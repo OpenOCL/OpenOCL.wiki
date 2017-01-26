@@ -4,7 +4,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ## Installation
 * Get the newest CasADi version for Matlab and follow the installation instructions on their page: [CasADi](https://github.com/casadi/casadi/wiki)
 * Add the main CasADi directory to your Matlab path, not including subdirectories.
-* Clone the git repository or get the latest release from here: [code releases](../../releases).
+* Clone the git repository or get the latest release from here: [code releases](../releases).
 * Extract the release to a folder on your hard drive.
 * In Matlab, add the main directory containing the Startup script to your Matlab path, not the subdirectories.
 * Go to the Example directory, and run the Example script.
