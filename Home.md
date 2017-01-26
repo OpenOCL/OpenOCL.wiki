@@ -26,15 +26,25 @@ This little wiki will provide documentation, tutorials, and examples for the opt
     addControl(id,size)  
 * Every variable needs to have a unique id.
 * The size is given as a 2 dimensional matrix e.g. addState('p',[3 1]) to create a 3d vector p.
+
 ### setupEquation
-* The setupEquation method is for defining the system equations.
-* Is take 4 input arguments of type Var: state, algState, controls, parameters.
+* The setupEquation method is for defining the system equations. Ordinary differential equations (ODE) and differential algebraic equations (DAE) have to be stated in explicit or semi-explicit form.
+* The setupEquation method takes 4 input arguments of type Var: state, algState, controls, parameters.
 * The Var class provides useful methods to access the content of variables (see description of Var below).
-* Get the value of the 3d position state variable p by: state.get('p').value.
-* (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: state.p)
-* 
+* For example get the value of the 3d position state variable p by: p = state.get('p').value;
+* (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: p = state.p; )
+* Use the setODE method to specify the derivative for each state variable
+* The setODE method has the following signature with no return value  
+    setODE(id,equation)
+* For example define the ODE for 3d positions p variable by: setODE('p',v); where the velocity v shall be of the same dimension as p.
+* Use the setAlgEquation method to define the algebraic equations.
+* It has the following siganture with no return value  
+    setAlgEquation(equation)
+* The algebraic equation needs to be given as a column vector.
+* You can use the setAlgEquation method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
 
 *** Defining an optimal control problem (OCP)
+
 
 *** Accessing variables, initial guess, and solution
 
