@@ -68,8 +68,8 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ## The Var class: Accessing variables, initial guess, and solution
 
 The Var class is the basic structure to retrieve, store, modify structured optimization variables.
-It can be constructed as follows:
-
+### Constructor
+* A Var object can be constructed as follows:  
 `x = Var()             % create an empty unnamed Var`    
 `x = Var('x')          % create an empty named Var`    
 `x = Var('x',[5,4])    % create a named variable with dimension [5,4]`    
