@@ -53,13 +53,14 @@ This little wiki will provide documentation, tutorials, and examples for the opt
     `lagrangeTerms(state,algState,controls,time,parameters)`  
     `mayerTerms(state,time,parameters)`   
 * The variables state, algState, controls, time, and parameters are of type Var.
-* Use the functions addLagrangeTerm and addMayerTerm to add a cost term in the respective methods.
-    `addLagrangeTerm(equation)`
-    `addMayerTerm(equation)`
+* Use the functions addLagrangeTerm and addMayerTerm to add a cost term in the respective methods.    
+    `addLagrangeTerm(equation)`    
+    `addMayerTerm(equation)`    
 ### Boundary conditions: 
+* 
 
 
 
-*** Accessing variables, initial guess, and solution
+## Accessing variables, initial guess, and solution
 
 
