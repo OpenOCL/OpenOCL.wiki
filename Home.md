@@ -13,7 +13,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * 
 
 ## Defining a system model
-* Look at the ExampleModel in the Example folder.
+* Look at the [ExampleModel](../blob/master/Example/ExampleModel.m) in the Example folder.
 * The system is implemented by deriving from the Model class.
 * You need to implement the two methods setupVariables and setupEquation.
 
