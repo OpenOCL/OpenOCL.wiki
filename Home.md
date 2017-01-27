@@ -43,7 +43,8 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * The algebraic equation needs to be given as a column vector.
 * You can use the setAlgEquation method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
 
-*** Defining an optimal control problem (OCP)
+### Defining an optimal control problem (OCP)
+* Have a look at the [ExampleOCP.m](../blob/master/Example/ExampleOCP.m) in the Example folder.
 
 
 *** Accessing variables, initial guess, and solution
