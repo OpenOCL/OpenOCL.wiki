@@ -14,16 +14,16 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 
 ## Defining a system model
 * Look at the [ExampleModel](../blob/master/Example/ExampleModel.m) in the Example folder.
-* The system is implemented by deriving from the Model class.
+* The system is implemented by inheriting from the Model class.
 * You need to implement the two methods setupVariables and setupEquation.
 
 ### setupVariables
 * The setupVariables class method is for defining the system variables.
 * You can create state, control and algebraic variables using the class methods: addState, addAlgState, addControl.
 * They have the following signature with no return values:  
-    addState(id,size)  
-    addAlgState(id,size)  
-    addControl(id,size)  
+    `addState(id,size)`    
+    `addAlgState(id,size)`  
+    `addControl(id,size)`  
 * Every variable needs to have a unique id.
 * The size is given as a 2 dimensional matrix e.g. addState('p',[3 1]) to create a 3d vector p.
 
@@ -35,16 +35,20 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: p = state.p; )
 * Use the setODE method to specify the derivative for each state variable
 * The setODE method has the following signature with no return value  
-    setODE(id,equation)
+    `setODE(id,equation)`   
 * For example define the ODE for 3d positions p variable by: setODE('p',v); where the velocity v shall be of the same dimension as p.
 * Use the setAlgEquation method to define the algebraic equations.
 * It has the following siganture with no return value  
-    setAlgEquation(equation)
+    `setAlgEquation(equation)`  
 * The algebraic equation needs to be given as a column vector.
 * You can use the setAlgEquation method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
 
 ### Defining an optimal control problem (OCP)
 * Have a look at the [ExampleOCP.m](../blob/master/Example/ExampleOCP.m) in the Example folder.
+* The OCP is implemented by inheriting from the OCP class.
+* You need to implement the following methods:
+    `lagrangeTerms(state,algState,controls,time,parameters)`   
+
 
 
 *** Accessing variables, initial guess, and solution
