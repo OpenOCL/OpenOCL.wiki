@@ -59,14 +59,22 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.    
     `addPathCost (equation)`    
     `addArrivalCost (equation)` 
+
+### Path constraints
+* Use the pathConstraints method for implementing path constraints
+* The signature is (no return value):    
+    `pathConstraints(state, algVars, controls, time, parameters)`    
+* Use the functions addPathConstraint to add a constraint, the signature is:
+    `addPathConstraint(lhs, operator, rhs)`    
+    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
    
 ### Boundary conditions: 
 * You can add boundary conditions on the initial and the final state of the trajectory.
-* The signature is:
-    `boundaryConditions(self, state0, stateF, parameters)`  
+* The signature is:    
+    `boundaryConditions(self, state0, stateF, parameters)`   
 * Use the functions addBoundaryCondition to add a constraint, the signature is:
-    `addBoundaryCondition(lhg, operator, rhs)`    
-    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be '<=', '>=', '=='
+    `addBoundaryCondition(lhs, operator, rhs)`    
+    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
 
 
 
