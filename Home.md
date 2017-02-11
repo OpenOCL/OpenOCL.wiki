@@ -22,17 +22,17 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 
 ### setupVariables
 * The setupVariables class method is for defining the system variables.
-* You can create state, control and algebraic variables using the class methods: addState, addAlgState, addControl.
+* You can create state, control and algebraic variables using the class methods: addState, addAlgVar, addControl.
 * They have the following signature with no return values:  
     `addState(id,size)`    
-    `addAlgState(id,size)`  
+    `addAlgVar(id,size)`  
     `addControl(id,size)`  
 * Every variable needs to have a unique id.
 * The size is given as a 2 dimensional matrix e.g. addState('p',[3 1]) to create a 3d vector p.
 
 ### setupEquation
 * The setupEquation method is for defining the system equations. Ordinary differential equations (ODE) and differential algebraic equations (DAE) have to be stated in explicit or semi-explicit form.
-* The setupEquation method takes 4 input arguments of type Var: state, algState, controls, parameters.
+* The setupEquation method takes 4 input arguments of type Var: state, algVars, controls, parameters.
 * The Var class provides useful methods to access the content of variables (see description of Var below).
 * For example get the value of the 3d position state variable p by: p = state.get('p').value;
 * (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: p = state.p; )
@@ -41,7 +41,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
     `setODE(id,equation)`   
 * For example define the ODE for 3d positions p variable by: setODE('p',v); where the velocity v shall be of the same dimension as p.
 * Use the setAlgEquation method to define the algebraic equations.
-* It has the following siganture with no return value  
+* It has the following signature with no return value  
     `setAlgEquation(equation)`  
 * The algebraic equation needs to be given as a column vector.
 * You can use the setAlgEquation method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
@@ -51,17 +51,22 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * The OCP is implemented by inheriting from the OCP class.
 * You need to implement the a couple of methods to define the cost function and boundary conditions.
 
-### Cost function: lagrangeTerms, mayerTerms
-* In the lagrangeTerms method you can implement the intermediate cost function, and in the mayerTerms method you implement the costs on the final state.
-    `lagrangeTerms(state,algState,controls,time,parameters)`  
-    `mayerTerms(state,time,parameters)`   
-* The variables state, algState, controls, time, and parameters are of type Var.
-* Use the functions addLagrangeTerm and addMayerTerm to add a cost term in the respective methods.    
-    `addLagrangeTerm(equation)`    
-    `addMayerTerm(equation)` 
+### Cost function: pathCosts, arrivalCosts
+* In the pathCosts method you can implement the intermediate cost (Lagrange costs) function, and in the arrivalCosts (Mayer costs) method you implement the costs on the final state.
+    `pathCosts(state,algVars,controls,time,parameters)`  
+    `arrivalCosts(state,time,parameters)`   
+* The variables state, algVars, controls, time, and parameters are of type Var.
+* Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.    
+    `addPathCost (equation)`    
+    `addArrivalCost (equation)` 
    
 ### Boundary conditions: 
-* 
+* You can add boundary conditions on the initial and the final state of the trajectory.
+* The signature is:
+    `boundaryConditions(self, state0, stateF, parameters)`  
+* Use the functions addBoundaryCondition to add a constraint, the signature is:
+    `addBoundaryCondition(lhg, operator, rhs)`    
+    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be '<=', '>=', '=='
 
 
 
