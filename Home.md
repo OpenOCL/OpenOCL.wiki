@@ -1,4 +1,4 @@
-# Jonas' Optimal control framework
+# Dynamic optimization toolbox
 This little wiki will provide documentation, tutorials, and examples for the optimal control framework. 
 
 ## Requirements
