@@ -16,8 +16,8 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * 
 
 ## Defining a system model
-* Look at the [ExampleModel](../blob/master/Example/ExampleModel.m) in the Example folder.
-* The system is implemented by inheriting from the Model class.
+* Look at the [ExampleSystem](../blob/master/Example/ExampleSystem.m) in the Example folder.
+* The system is implemented by inheriting from the Systemclass.
 * You need to implement the two methods setupVariables and setupEquation.
 
 ### setupVariables
