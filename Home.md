@@ -103,9 +103,11 @@ For each Var you can access specific variables by their name, e.g. you can get t
     `state.get('p')`   
 If there are multiple variable with the same name, you can slice the variables using a second parameter:    
     `initialGuess.get('state').get('p')` will return the position trajectory but   
-    `initialGuess.get('state',1).get('p')` will return only the first position of the trajectory.    
+    `initialGuess.get('state',1).get('p')` will return only the first position of the trajectory or use   
+    `initialGuess.get('state').get('p',1)` to receive the trajectory of the first position coordinate.
 
-
+The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute:
+    `state.get('p').value`
 
 ### Setting values
 
