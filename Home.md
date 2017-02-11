@@ -97,8 +97,15 @@ Have a look at the Example script to get an idea how it works: [Example](../blob
 
 The Var class is the basic structure to retrieve, store, modify structured optimization variables.
 
-
 ### Accessing values
+
+For each Var you can access specific variables by their name, e.g. you can get the position variable from the state by:    
+    `state.get('p')`   
+If there are multiple variable with the same name, you can slice the variables using a second parameter:    
+    `initialGuess.get('state').get('p')` will return the position trajectory but   
+    `initialGuess.get('state',1).get('p')` will return only the first position of the trajectory.    
+
+
 
 ### Setting values
 
