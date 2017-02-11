@@ -12,9 +12,6 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * In Matlab, add the main directory containing the Startup script to your Matlab path, not the subdirectories.
 * Go to the Example directory, and run the Example script.
 
-## Project structure
-* 
-
 ## Defining a system model
 * Look at the [ExampleSystem](../blob/master/Example/ExampleSystem.m) in the Example folder.
 * The system is implemented by inheriting from the Systemclass.
@@ -111,14 +108,20 @@ The get operator always returns another Var object. To perform mathematical oper
 
 ### Setting values
 
+You can set values to Var object using the set methods. The signature is:   
+    `var.set(value)`
+For example to the set the position trajectory in the initial guess, you can use:    
+    `initialGuess.get('state').get('p').set(positionTrajectory)`   
+
+The dimension of the value has to match the size of the variable with the following exceptions. If the value is scalar, then the same value will be set to all entries of the variable. If the number of elements of the value coincides with the number of entries of the variable, then the values will be assigned in the order of the variable (when you assign with e.g. with a column vector value).    
+    `initialGuess.get('state').get('p').set(0)`  will set all positions variables to [0;0;0].
+
 ### Constructor
 As a user you don't really need to construct a Var object because the variables are usually given to you already constructed internally. A Var object can be constructed as follows:  
 `x = Var()             % create an empty unnamed Var`    
 `x = Var('x')          % create an empty named Var`    
 `x = Var('x',[5,4])    % create a named variable with dimension [5,4]`    
 `x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value`    
-
-### Other operators
 
 ## Legal notice
 
