@@ -98,5 +98,38 @@ As a user you don't really need to construct a Var object because the variables 
 
 ### Other operators
 
+## Legal notice
 
+Please see license information in the LICENSE file.
+Please contact Jonas.Koenemann@yahoo.de for more information.
+
+Dynamic Optimization toolbox
+Copyright (C) 2016-2017  Jonas Koenemann, Ampyx Power B.V.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+
+This project has received funding from the European Union’s Horizon 2020 research and innovation programme under the Marie Sklodowska-Curie grant agreement No 642682.
+
+Use without warranty.
+
+Jonas Koenemann
+University of Freiburg
+Jonas.Koenemann@imtek.de
+
+Ampyx Power B.V.
+Lulofsstraat 55 Unit 13
+2521 AL The Hague
+The Netherlands
 
