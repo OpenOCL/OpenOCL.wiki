@@ -71,27 +71,32 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ### Boundary conditions: 
 * You can add boundary conditions on the initial and the final state of the trajectory.
 * The signature is:    
-    `boundaryConditions(self, state0, stateF, parameters)`   
+    `boundaryConditions(state0, stateF, parameters)`   
 * Use the functions addBoundaryCondition to add a constraint, the signature is:
     `addBoundaryCondition(lhs, operator, rhs)`    
     where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
+
+## Calling the solver
 
 
 
 ## The Var class: Accessing variables, initial guess, and solution
 
 The Var class is the basic structure to retrieve, store, modify structured optimization variables.
-### Constructor
-A Var object can be constructed as follows:  
-`x = Var()             % create an empty unnamed Var`    
-`x = Var('x')          % create an empty named Var`    
-`x = Var('x',[5,4])    % create a named variable with dimension [5,4]`    
-`x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value`    
+
 
 ### Accessing values
 
 ### Setting values
 
+### Constructor
+As a user you don't really need to construct a Var object because the variables are usually given to you already constructed internally. A Var object can be constructed as follows:  
+`x = Var()             % create an empty unnamed Var`    
+`x = Var('x')          % create an empty named Var`    
+`x = Var('x',[5,4])    % create a named variable with dimension [5,4]`    
+`x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value`    
+
 ### Other operators
+
 
 
