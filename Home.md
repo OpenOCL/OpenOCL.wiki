@@ -29,10 +29,10 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 
 ### setupEquation
 * The setupEquation method is for defining the system equations. Ordinary differential equations (ODE) and differential algebraic equations (DAE) have to be stated in explicit or semi-explicit form.
-* The setupEquation method takes 4 input arguments of type Var: state, algVars, controls, parameters.
+* The setupEquation method takes 4 input arguments of type Var: states, algVars, controls, parameters.
 * The Var class provides useful methods to access the content of variables (see description of Var below).
-* For example get the value of the 3d position state variable p by: p = state.get('p').value;
-* (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: p = state.p; )
+* For example get the value of the 3d position state variable p by: p = states.get('p').value;
+* (In future releases it will not be necessary to explicitly state the value attribute and you will be able to use the shorthand notation: p = states.p; )
 * Use the setODE method to specify the derivative for each state variable
 * The setODE method has the following signature with no return value  
     `setODE(id,equation)`   
@@ -50,9 +50,9 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 
 ### Cost function: pathCosts, arrivalCosts
 * In the pathCosts method you can implement the intermediate cost (Lagrange costs) function, and in the arrivalCosts (Mayer costs) method you implement the costs on the final state.
-    `pathCosts(state,algVars,controls,time,parameters)`  
-    `arrivalCosts(state,time,parameters)`   
-* The variables state, algVars, controls, time, and parameters are of type Var.
+    `pathCosts(states,algVars,controls,time,parameters)`  
+    `arrivalCosts(states,time,parameters)`   
+* The variables states, algVars, controls, time, and parameters are of type Var.
 * Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.    
     `addPathCost (equation)`    
     `addArrivalCost (equation)` 
@@ -60,7 +60,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ### Path constraints
 * Use the pathConstraints method for implementing path constraints
 * The signature is (no return value):    
-    `pathConstraints(state, algVars, controls, time, parameters)`    
+    `pathConstraints(states, algVars, controls, time, parameters)`    
 * Use the functions addPathConstraint to add a constraint, the signature is:
     `addPathConstraint(lhs, operator, rhs)`    
     where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
@@ -68,7 +68,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ### Boundary conditions: 
 * You can add boundary conditions on the initial and the final state of the trajectory.
 * The signature is:    
-    `boundaryConditions(state0, stateF, parameters)`   
+    `boundaryConditions(states0, statesF, parameters)`   
 * Use the functions addBoundaryCondition to add a constraint, the signature is:
     `addBoundaryCondition(lhs, operator, rhs)`    
     where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
@@ -97,24 +97,24 @@ The Var class is the basic structure to retrieve, store, modify structured optim
 ### Accessing values
 
 For each Var you can access specific variables by their name, e.g. you can get the position variable from the state by:    
-    `state.get('p')`   
+    `states.get('p')`   
 If there are multiple variable with the same name, you can slice the variables using a second parameter:    
-    `initialGuess.get('state').get('p')` will return the position trajectory but   
-    `initialGuess.get('state',1).get('p')` will return only the first position of the trajectory or use   
-    `initialGuess.get('state').get('p',1)` to receive the trajectory of the first position coordinate.
+    `initialGuess.get('states').get('p')` will return the position trajectory but   
+    `initialGuess.get('states',1).get('p')` will return only the first position of the trajectory or use   
+    `initialGuess.get('states').get('p',1)` to receive the trajectory of the first position coordinate.
 
 The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute:
-    `state.get('p').value`
+    `states.get('p').value`
 
 ### Setting values
 
 You can set values to Var object using the set methods. The signature is:   
     `var.set(value)`
 For example to the set the position trajectory in the initial guess, you can use:    
-    `initialGuess.get('state').get('p').set(positionTrajectory)`   
+    `initialGuess.get('states').get('p').set(positionTrajectory)`   
 
 The dimension of the value has to match the size of the variable with the following exceptions. If the value is scalar, then the same value will be set to all entries of the variable. If the number of elements of the value coincides with the number of entries of the variable, then the values will be assigned in the order of the variable (when you assign with e.g. with a column vector value).    
-    `initialGuess.get('state').get('p').set(0)`  will set all positions variables to [0;0;0].
+    `initialGuess.get('states').get('p').set(0)`  will set all positions variables to [0;0;0].
 
 ### Constructor
 As a user you don't really need to construct a Var object because the variables are usually given to you already constructed internally. A Var object can be constructed as follows:  
