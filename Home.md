@@ -13,7 +13,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * Go to the Example directory, and run the Example script.
 
 ## Defining a system model
-* Look at the [ExampleSystem](../blob/master/Example/ExampleSystem.m) in the Example folder.
+* Look at the [ExampleSystem](../blob/master/Examples/01VanDerPol/VanDerPolSystem.m) in the Example folder.
 * The system is implemented by inheriting from the Systemclass.
 * You need to implement the two methods setupVariables and setupEquation.
 
@@ -44,7 +44,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * You can use the setAlgEquation method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
 
 ## Defining an optimal control problem (OCP)
-* Have a look at the [ExampleOCP.m](../blob/master/Example/ExampleOCP.m) in the Example folder.
+* Have a look at the [ExampleOCP.m](../blob/master/Examples/01VanDerPol/VanDerPolOCP.m) in the Example folder.
 * The OCP is implemented by inheriting from the OCP class.
 * You need to implement the a couple of methods to define the cost function and boundary conditions.
 
@@ -86,7 +86,7 @@ The essential steps in order to solve your dynamical optimization problem are:
 * Call the solver
 * Process the solution
 
-Have a look at the Example script to get an idea how it works: [Example](../blob/master/Example/Example.m)
+Have a look at the Example script to get an idea how it works: [Example](../blob/master/Examples/01VanDerPol/solveVanDerPol.m)
 
 
 
