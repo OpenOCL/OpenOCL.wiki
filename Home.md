@@ -13,19 +13,18 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * Go to the Example directory, and run the Example script.
 
 ## Defining a system model
-* Look at the [VanDerPolSystem.m](../blob/master/Examples/01VanDerPol/VanDerPolSystem.m) in the Examples folder.
-* The system is implemented by inheriting from the Systemclass.
-* You need to implement the two methods setupVariables and setupEquation.
+Look at the [VanDerPolSystem.m](../blob/master/Examples/01VanDerPol/VanDerPolSystem.m) in the Examples folder.
+The system is implemented by inheriting from the Systemclass.
+You need to implement the two methods `setupVariables` and `setupEquation`.
 
 ### setupVariables
-* The setupVariables class method is for defining the system variables.
-* You can create state, control and algebraic variables using the class methods: addState, addAlgVar, addControl.
-* They have the following signature with no return values:  
-    `addState(id,size)`    
-    `addAlgVar(id,size)`  
-    `addControl(id,size)`  
-* Every variable needs to have a unique id.
-* The size is given as a 2 dimensional matrix e.g. addState('p',[3 1]) to create a 3d vector p.
+The setupVariables class method is for defining the system variables.
+You can create state, control and algebraic variables using the class methods: addState, addAlgVar, addControl.
+They have the following signature with no return values:  
+    `self.addState(id,size)`    
+    `self.addAlgVar(id,size)`  
+    `self.addControl(id,size)`  
+Every variable needs to have a unique `id`. The `size` is given as a 2 dimensional matrix e.g. addState('p',[3 1]) to create a 3d vector p.
 
 ### setupEquation
 * The setupEquation method is for defining the system equations. Ordinary differential equations (ODE) and differential algebraic equations (DAE) have to be stated in explicit or semi-explicit form.
