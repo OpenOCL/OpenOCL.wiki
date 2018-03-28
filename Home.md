@@ -22,9 +22,9 @@ The setupVariables class method is for defining the system variables.
 You can create state, control and algebraic variables using the class methods: addState, addAlgVar, addControl.
 They have the following signature with no return values:  
 
-    `self.addState(id,size)`    
-    `self.addAlgVar(id,size)`  
-    `self.addControl(id,size)`  
+    self.addState(id,size)  
+    self.addAlgVar(id,size)
+    self.addControl(id,size) 
 
 Every variable needs to have a unique string valued `id`. The `size` is given as a 2 dimensional matrix e.g. `self.addState('p',[3 1])` to create a 3d vector p.
 
@@ -81,7 +81,7 @@ Inside `pathConstraints` you can use the function `addPathConstraint` to add a c
 
     `self.addPathConstraint(lhs, operator, rhs)`    
 
-    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
+where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
    
 ### Boundary conditions: 
 You can add boundary conditions on the initial and the final state of the trajectory.
