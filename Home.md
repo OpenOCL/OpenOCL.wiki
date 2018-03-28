@@ -41,7 +41,7 @@ The setODE method has the following signature with no return value
 For example define the ODE for 3d positions p variable by: `self.setODE('p',v)`; where the velocity v shall be of the same dimension as p.
 
 Use the `self.setAlgEquation` method to define the algebraic equations.
-* It has the following signature with no return value  
+It has the following signature with no return value  
     `self.setAlgEquation(equation)`  
 The algebraic equation needs to be given as a column vector.
 You can use the `setAlgEquation` method multiple times. In order to be able to simulate the system, the total number of rows of the algebraic equations needs to be equal to the total number/dimension of algebraic variables (number of degrees of freedom).
@@ -52,28 +52,28 @@ The OCP is implemented by inheriting from the OCP class.
 You need to implement the a couple of methods to define the cost function and boundary conditions.
 
 ### Cost function: `pathCosts`, `arrivalCosts`
-* In the `pathCosts` method you can implement the intermediate cost (Lagrange costs) function, and in the `arrivalCosts` (Mayer costs) method you implement the costs on the final state.
+In the `pathCosts` method you can implement the intermediate cost (Lagrange costs) function, and in the `arrivalCosts` (Mayer costs) method you implement the costs on the final state.
     `function pathCosts(self,states,algVars,controls,time,endTime,parameters)`  
     `function arrivalCosts(self,states,endTime,parameters)`   
-* The variables states, algVars, controls, time, endTime, and parameters are of type Var.
-* Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.    
+The variables states, algVars, controls, time, endTime, and parameters are of type Var.
+Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.    
     `self.addPathCost(equation)`    
     `self.addArrivalCost(equation)` 
 
 ### Path constraints
-* Use the pathConstraints method for implementing path constraints
-* The signature is (no return value):    
-    `pathConstraints(states, algVars, controls, time, parameters)`    
-* Use the functions addPathConstraint to add a constraint, the signature is:
-    `addPathConstraint(lhs, operator, rhs)`    
+Use the `pathConstraints` method for implementing path constraints
+The signature is (no return value):    
+    `function pathConstraints(states, algVars, controls, time, parameters)`    
+Inside `pathConstraints` you can use the function `addPathConstraint` to add a constraint, the signature is:
+    `self.addPathConstraint(lhs, operator, rhs)`    
     where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
    
 ### Boundary conditions: 
-* You can add boundary conditions on the initial and the final state of the trajectory.
-* The signature is:    
-    `boundaryConditions(states0, statesF, parameters)`   
-* Use the functions addBoundaryCondition to add a constraint, the signature is:
-    `addBoundaryCondition(lhs, operator, rhs)`    
+You can add boundary conditions on the initial and the final state of the trajectory.
+The signature is:    
+    `function boundaryConditions(self, states0, statesF, parameters)`   
+You can use the functions `addBoundaryCondition` to add a constraint, the signature is:
+    `self.addBoundaryCondition(lhs, operator, rhs)`    
     where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
 
 ## Calling the solver
@@ -100,14 +100,14 @@ The Var class is the basic structure to retrieve, store, modify structured optim
 ### Accessing values
 
 For each Var you can access specific variables by their name, e.g. you can get the position variable from the state by:    
-    `states.get('p')`   
+    `states.get('p')` or `states.p`
 If there are multiple variable with the same name, you can slice the variables using a second parameter:    
-    `initialGuess.get('states').get('p')` will return the position trajectory but   
+    `initialGuess.get('states').get('p')` or `initialGuess.states.p` will return the position trajectory but   
     `initialGuess.get('states',1).get('p')` will return only the first position of the trajectory or use   
     `initialGuess.get('states').get('p',1)` to receive the trajectory of the first position coordinate.
 
-The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute:
-    `states.get('p').value`
+The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute. This can also be useful for plotting when standard Matlab variables types are required:
+    `states.get('p').value` or `states.p.value`
 
 ### Setting values
 
