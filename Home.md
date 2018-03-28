@@ -31,7 +31,9 @@ Every variable needs to have a unique string valued `id`. The `size` is given as
 ### setupEquation
 The setupEquation method is for defining the system equations. Ordinary differential equations (ODE) and differential algebraic equations (DAE) have to be stated in explicit or semi-explicit form.
 The signature if the method is:
+
     `function setupEquation(self,states,algVars,controls,parameters)`
+
 The setupEquation method takes 4 input arguments of type Var: states, algVars, controls, parameters.
 The Var class provides useful methods to access the content of variables (see description of Var below).
 For example, you can get the value of the 3d position state variable p by: `p = states.get('p').value;`
@@ -91,7 +93,7 @@ You can use the functions `addBoundaryCondition` to add a constraint, the signat
 
     `self.addBoundaryCondition(lhs, operator, rhs)`    
 
-    where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
+where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
 
 ## Calling the solver
 
@@ -141,6 +143,7 @@ For example to the set the position trajectory in the initial guess, you can use
     `initialGuess.get('states').get('p').set(positionTrajectory)`   
 
 The dimension of the value has to match the size of the variable with the following exceptions. If the value is scalar, then the same value will be set to all entries of the variable. If the number of elements of the value coincides with the number of entries of the variable, then the values will be assigned in the order of the variable (when you assign with e.g. with a column vector value).    
+
     `initialGuess.get('states').get('p').set(0)`  will set all positions variables to [0;0;0].
 
 ### Constructor
