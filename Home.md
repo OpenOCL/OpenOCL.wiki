@@ -158,7 +158,11 @@ initialGuess.get('states').get('p',1) % to receive the trajectory of the first p
 The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute. This can also be useful for plotting when standard Matlab variables types are required:
 
 ```Matlab
-states.get('p').value or states.p.value
+states.get('p').value
+```
+or
+```Matlab
+states.p.value
 ```
 
 ### Setting values
