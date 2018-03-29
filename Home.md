@@ -70,24 +70,32 @@ You need to implement the a couple of methods to define the cost function and bo
 ### Cost function: `pathCosts`, `arrivalCosts`
 In the `pathCosts` method you can implement the intermediate cost (Lagrange costs) function, and in the `arrivalCosts` (Mayer costs) method you implement the costs on the final state.
 
-    function pathCosts(self,states,algVars,controls,time,endTime,parameters)  
-    function arrivalCosts(self,states,endTime,parameters)  
+```Matlab
+function pathCosts(self,states,algVars,controls,time,endTime,parameters)  
+function arrivalCosts(self,states,endTime,parameters)  
+```
  
 The variables states, algVars, controls, time, endTime, and parameters are of type Var.
 Use the functions addPathCost and addArrivalCost to add a cost term in the respective methods.   
  
-    `self.addPathCost(equation)`    
-    `self.addArrivalCost(equation)` 
+```Matlab
+self.addPathCost(equation)  
+self.addArrivalCost(equation)
+```
 
 ### Path constraints
 Use the `pathConstraints` method for implementing path constraints
 The signature is (no return value):    
 
+```Matlab
     function pathConstraints(states, algVars, controls, time, parameters)  
+```
  
 Inside `pathConstraints` you can use the function `addPathConstraint` to add a constraint, the signature is:
 
+```Matlab
     self.addPathConstraint(lhs, operator, rhs)   
+```
 
 where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
    
