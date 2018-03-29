@@ -131,13 +131,13 @@ Have a look at the Example script to get an idea how it works: [solveVanDerPol.m
 
 
 
-## The Var class: Accessing variables, initial guess, and solution
+## The Algorithmic class: Accessing variables, initial guess, and solution
 
-The Var class is the basic structure to retrieve, store, modify structured optimization variables.
+The Algorithmic class is the basic structure to retrieve, store, modify structured optimization variables.
 
 ### Accessing values
 
-For each Var you can access specific variables by their name, e.g. you can get the position variable from the state by:    
+For each variable you can access specific variables by their name, e.g. you can get the position variable from the state by:    
 
 ```Matlab
 states.get('p')
@@ -155,7 +155,7 @@ initialGuess.get('states',1).get('p') % will return only the first position of t
 initialGuess.get('states').get('p',1) % to receive the trajectory of the first position coordinate.
 ```
 
-The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute. This can also be useful for plotting when standard Matlab variables types are required:
+The get operator always returns another Algorithmic object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute. This can also be useful for plotting when standard Matlab variables types are required:
 
 ```Matlab
 states.get('p').value
@@ -167,7 +167,7 @@ states.p.value
 
 ### Setting values
 
-You can set values to Var object using the set methods. The signature is:   
+You can set values to variables using the set methods. The signature is:   
 
 ```Matlab
 var.set(value)
@@ -183,16 +183,6 @@ The dimension of the value has to match the size of the variable with the follow
 
 ```Matlab
 initialGuess.get('states').get('p').set(0)  % will set all positions variables to [0;0;0].
-```
-
-### Constructor
-As a user you don't really need to construct a Var object because the variables are usually given to you already constructed internally. A Var object can be constructed as follows:  
-
-```Matlab
-x = Var()             % create an empty unnamed Var    
-x = Var('x')          % create an empty named Var  
-x = Var('x',[5,4])    % create a named variable with dimension [5,4]   
-x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value   
 ```
 
 ## Legal notice
