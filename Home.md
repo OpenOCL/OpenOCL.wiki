@@ -88,13 +88,13 @@ Use the `pathConstraints` method for implementing path constraints
 The signature is (no return value):    
 
 ```Matlab
-    function pathConstraints(states, algVars, controls, time, parameters)  
+function pathConstraints(states, algVars, controls, time, parameters)  
 ```
  
 Inside `pathConstraints` you can use the function `addPathConstraint` to add a constraint, the signature is:
 
 ```Matlab
-    self.addPathConstraint(lhs, operator, rhs)   
+self.addPathConstraint(lhs, operator, rhs)   
 ```
 
 where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
@@ -103,11 +103,14 @@ where lhs and rhs are the left hand side and the right hand side of the equation
 You can add boundary conditions on the initial and the final state of the trajectory.
 The signature is:    
 
-    function boundaryConditions(self, states0, statesF, parameters)   
+```Matlab
+function boundaryConditions(self, states0, statesF, parameters)  
+``` 
 
 You can use the functions `addBoundaryCondition` to add a constraint, the signature is:
-
-    self.addBoundaryCondition(lhs, operator, rhs)    
+```Matlab
+self.addBoundaryCondition(lhs, operator, rhs)   
+``` 
 
 where lhs and rhs are the left hand side and the right hand side of the equation and the operator can be one of '<=', '>=', '=='
 
@@ -136,39 +139,57 @@ The Var class is the basic structure to retrieve, store, modify structured optim
 
 For each Var you can access specific variables by their name, e.g. you can get the position variable from the state by:    
 
-    states.get('p')` or `states.p
+```Matlab
+states.get('p')
+```
+or
+```Matlab
+states.p
+```
 
 If there are multiple variable with the same name, you can slice the variables using a second parameter:   
  
-    initialGuess.get('states').get('p')  % or initialGuess.states.p will return the position trajectory but   
-    initialGuess.get('states',1).get('p') % will return only the first position of the trajectory or use   
-    initialGuess.get('states').get('p',1) % to receive the trajectory of the first position coordinate.
+```Matlab
+initialGuess.get('states').get('p')  % or initialGuess.states.p will return the position trajectory but   
+initialGuess.get('states',1).get('p') % will return only the first position of the trajectory or use   
+initialGuess.get('states').get('p',1) % to receive the trajectory of the first position coordinate.
+```
 
 The get operator always returns another Var object. To perform mathematical operations on objects of type Var, you need to access the value of the variable with the value attribute. This can also be useful for plotting when standard Matlab variables types are required:
 
-    states.get('p').value or states.p.value
+```Matlab
+states.get('p').value or states.p.value
+```
 
 ### Setting values
 
 You can set values to Var object using the set methods. The signature is:   
 
-    var.set(value)
+```Matlab
+var.set(value)
+```
 
 For example to the set the position trajectory in the initial guess, you can use:  
   
-    initialGuess.get('states').get('p').set(positionTrajectory)   
+```Matlab
+initialGuess.get('states').get('p').set(positionTrajectory)   
+```
 
 The dimension of the value has to match the size of the variable with the following exceptions. If the value is scalar, then the same value will be set to all entries of the variable. If the number of elements of the value coincides with the number of entries of the variable, then the values will be assigned in the order of the variable (when you assign with e.g. with a column vector value).    
 
-    initialGuess.get('states').get('p').set(0)  % will set all positions variables to [0;0;0].
+```Matlab
+initialGuess.get('states').get('p').set(0)  % will set all positions variables to [0;0;0].
+```
 
 ### Constructor
 As a user you don't really need to construct a Var object because the variables are usually given to you already constructed internally. A Var object can be constructed as follows:  
 
-    x = Var()             % create an empty unnamed Var    
-    x = Var('x')          % create an empty named Var  
-    x = Var('x',[5,4])    % create a named variable with dimension [5,4]   
-    x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value   
+```Matlab
+x = Var()             % create an empty unnamed Var    
+x = Var('x')          % create an empty named Var  
+x = Var('x',[5,4])    % create a named variable with dimension [5,4]   
+x = Var(eye(4),'x')   % create a name variable with dimension [4,4] and assign identity value   
+```
 
 ## Legal notice
 
