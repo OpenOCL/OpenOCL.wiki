@@ -1,4 +1,4 @@
-# Dynamic optimization toolbox
+# Open Optimal Control Library
 This little wiki will provide documentation, tutorials, and examples for the optimal control framework. 
 
 ## Requirements
