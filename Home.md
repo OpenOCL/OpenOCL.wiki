@@ -22,7 +22,7 @@ The setupVariables class method is for defining the system variables.
 You can create state, control and algebraic variables using the class methods: addState, addAlgVar, addControl.
 They have the following signature with no return values:  
 
-```MATLAB
+```python
 self.addState(id,size)  
 self.addAlgVar(id,size)
 self.addControl(id,size) 
