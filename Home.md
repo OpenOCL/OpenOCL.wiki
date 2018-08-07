@@ -7,10 +7,11 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 ## Installation
 * Get CasADi version 3.3 (or newest 3.4 but it is untested) for Matlab and follow the installation instructions on their page: [CasADi](http://casadi.org)
 * Add the main CasADi directory to your Matlab path, not including subdirectories.
-* Clone the git repository or get the latest release from here: [code releases](../releases).
+* Clone the optimal-control git repository or get the latest release from here: [code releases](../releases).
 * Extract the release to a folder on your hard drive.
 * In Matlab, add the main directory containing the Startup script to your Matlab path, not the subdirectories.
-* Go to the Example directory, and run the Example script.
+* Run the StartupOCL.m script
+* Go to the Examples directory, and try one the examples
 
 ## Defining a system model
 Look at the [VanDerPolSystem.m](../blob/master/Examples/01VanDerPol/VanDerPolSystem.m) in the Examples folder.
@@ -40,7 +41,7 @@ function setupEquation(self,states,algVars,controls,parameters)
 
 The setupEquation method takes 4 input arguments of type Var: states, algVars, controls, parameters.
 The Var class provides useful methods to access the content of variables (see description of Var below).
-For example, you can get the value of the 3d position state variable p by: `p = states.get('p').value;`
+For example, you can get the value of the 3d position state variable p by: `p = states.get('p');`
 (shorthand notation: `p = states.p;`)
 
 Inside setupEquation, you can use the `self.setODE` method to specify the derivative for each state variable
@@ -212,11 +213,5 @@ This project has received funding from the European Union’s Horizon 2020 resea
 Use without warranty.
 
 Jonas Koenemann
-University of Freiburg
-Jonas.Koenemann@imtek.de
-
-Ampyx Power B.V.
-Lulofsstraat 55 Unit 13
-2521 AL The Hague
-The Netherlands
+Jonas.Koenemann@yahoo.de
 
