@@ -2,7 +2,7 @@
 This little wiki will provide documentation, tutorials, and examples for the optimal control framework. 
 
 ## Requirements
-* The framework is tested on Windows 7 64bit, Matlab 2016b. As Matlab is mostly platform independent it should run on other platform and with Matlab versions from 2014b.
+* The framework is tested on Windows 7 64bit/Matlab 2016b and MacOsX/Matlab 2014b. As Matlab is mostly platform independent it should run on other platform and with Matlab versions from 2014b.
 
 ## Installation
 * Get the newest CasADi version for Matlab and follow the installation instructions on their page: [CasADi](http://casadi.org)
