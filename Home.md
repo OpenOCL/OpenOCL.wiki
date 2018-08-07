@@ -5,7 +5,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * The framework is tested on Windows 7 64bit, Matlab 2016b. As Matlab is mostly platform independent it should run on other platform and with Matlab versions from 2014b.
 
 ## Installation
-* Get the newest CasADi version for Matlab and follow the installation instructions on their page: [CasADi](https://github.com/casadi/casadi/wiki)
+* Get the newest CasADi version for Matlab and follow the installation instructions on their page: [CasADi](http://casadi.org)
 * Add the main CasADi directory to your Matlab path, not including subdirectories.
 * Clone the git repository or get the latest release from here: [code releases](../releases).
 * Extract the release to a folder on your hard drive.
@@ -14,7 +14,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 
 ## Defining a system model
 Look at the [VanDerPolSystem.m](../blob/master/Examples/01VanDerPol/VanDerPolSystem.m) in the Examples folder.
-The system is implemented by inheriting from the Systemclass.
+The system is implemented by inheriting from the System class.
 You need to implement the two methods `setupVariables` and `setupEquation`.
 
 ### setupVariables
