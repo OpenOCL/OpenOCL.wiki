@@ -128,7 +128,7 @@ The essential steps in order to solve your dynamical optimization problem are:
 * Call the solver
 * Process the solution
 
-Have a look at the Example script to get an idea how it works: [solveVanDerPol.m](../blob/master/Examples/01VanDerPol/solveVanDerPol.m)
+Have a look at the Example script to get an idea how it works: [mainVanDerPol.m](../blob/master/Examples/01VanDerPol/mainVanDerPol.m)
 
 
 
