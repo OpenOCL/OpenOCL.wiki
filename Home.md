@@ -9,7 +9,7 @@ This little wiki will provide documentation, tutorials, and examples for the opt
 * Add the main CasADi directory to your Matlab path, not including subdirectories.
 * Clone the optimal-control git repository or get the latest release from here: [code releases](../releases).
 * Extract the release to a folder on your hard drive.
-* In Matlab, add the main directory containing the Startup script to your Matlab path, not the subdirectories.
+* In Matlab, add the main directory containing the Startup script to your Matlab path. Do not include not the sub-directories!
 * Run the StartupOCL.m script
 * Go to the Examples directory, and try one the examples
 
@@ -132,9 +132,9 @@ Have a look at the Example script to get an idea how it works: [mainVanDerPol.m]
 
 
 
-## The Algorithmic class: Accessing variables, initial guess, and solution
+## The Variable class: Accessing variables, initial guess, and solution
 
-The Algorithmic class is the basic structure to retrieve, store, modify structured optimization variables.
+The Variable class (or CasadiVariable if in the CasADi backend) is the basic structure to retrieve, store, modify structured optimization variables.
 
 ### Accessing values
 
