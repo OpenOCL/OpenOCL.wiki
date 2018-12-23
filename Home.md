@@ -134,7 +134,7 @@ Have a look at the Example script to get an idea how it works: [mainVanDerPol.m]
 
 ## The Variable class: Accessing variables, initial guess, and solution
 
-The Variable class (or CasadiVariable if in the CasADi backend) is the basic structure to retrieve, store, modify structured optimization variables.
+The Variable type(or CasadiVariable in the CasADi backend) is the basic structure to retrieve, store, modify structured optimization variables.
 
 ### Accessing values
 
