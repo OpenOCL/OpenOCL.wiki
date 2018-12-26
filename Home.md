@@ -1,5 +1,5 @@
 # Open Optimal Control Library
-This little wiki will provide documentation, tutorials, and examples for the optimal control framework. 
+This little wiki provides documentation, tutorials, and examples for the optimal control framework. 
 
 ## Requirements
 * The framework is tested on Windows 7 64bit/Matlab 2016b and MacOsX/Matlab 2014b. As Matlab is mostly platform independent it should run on other platforms with Matlab versions from 2014b.
